@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Chain Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .dashboard {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .kpi-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .kpi {
+            flex: 1;
+            background: white;
+            padding: 30px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ddd;
+        }
+
+        .kpi h2 {
+            font-size: 18px;
+            color: #64748b;
+        }
+
+        .kpi .value {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .temperature {
+            color: #ef4444;
+        }
+
+        .humidity {
+            color: #2563eb;
+        }
+
+        .date {
+            color: #64748b;
+            margin-top: 25px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 500px) {
+            .kpi-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>Cold Chain Dashboard</h1>
+    <p>Surveillance des mesures DHT11</p>
+
+    <div class="kpi-container">
+
+        <!-- KPI TEMPERATURE -->
+        <div class="kpi">
+            <h2>🌡️ Température</h2>
+
+            <div class="value temperature">
+                {% if mesure %}
+                    {{ mesure.temperature }} °C
+                {% else %}
+                    --
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- KPI HUMIDITE -->
+        <div class="kpi">
+            <h2>💧 Humidité</h2>
+
+            <div class="value humidity">
+                {% if mesure %}
+                    {{ mesure.humidity }} %
+                {% else %}
+                    --
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    {% if mesure %}
+        <p class="date">
+            Dernière mesure : {{ mesure.date }}
+        </p>
+    {% else %}
+        <p class="date">
+            Aucune mesure disponible.
+        </p>
+    {% endif %}
+
+    <button onclick="location.reload()">
+        🔄 Actualiser
+    </button>
+
+</div>
+
+</body>
+</html>

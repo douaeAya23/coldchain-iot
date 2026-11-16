@@ -1,0 +1,28 @@
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Configuration IDE
+.idea/
+.vscode/
+
+# Bases de données locales
+*.sqlite3
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Fichiers générés
+media/
+staticfiles/
+
+# Fichiers système
+.DS_Store
