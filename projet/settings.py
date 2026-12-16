@@ -143,3 +143,9 @@ MAILERS = {
 # Telegram
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+
+# MQTT Configuration
+MQTT_HOST = "127.0.0.1"
+MQTT_PORT = 1883
+MQTT_TOPIC_DHT = "sensors/+/dht11"
+MQTT_TOPIC_LED = "devices/esp8266-001/cmd/led"

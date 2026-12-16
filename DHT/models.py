@@ -1,5 +1,4 @@
-
-from django.db import models
+from django.db import models 
 
 class Dht11(models.Model):
     temperature = models.FloatField()
@@ -8,3 +7,4 @@ class Dht11(models.Model):
 
     def __str__(self):
         return f"{self.temperature} °C / {self.humidity} %"
+    
