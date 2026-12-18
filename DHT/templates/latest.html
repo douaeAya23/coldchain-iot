@@ -100,7 +100,7 @@
 
             <div class="value temperature">
                 {% if mesure %}
-                    {{ mesure.temperature }} °C
+                   {{ mesure.temperature|default_if_none:"--" }} °C
                 {% else %}
                     --
                 {% endif %}
@@ -113,7 +113,7 @@
 
             <div class="value humidity">
                 {% if mesure %}
-                    {{ mesure.humidity }} %
+                    {{ mesure.humidity|default_if_none:"--" }} %
                 {% else %}
                     --
                 {% endif %}

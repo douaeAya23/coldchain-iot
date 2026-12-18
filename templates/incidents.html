@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Incidents Cold Chain</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fa;
+            margin: 30px;
+        }
+
+        h1 {
+            color: #263238;
+        }
+
+        .compteurs {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .carte {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #4da3ff;
+            color: white;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 5px;
+            color: white;
+            display: inline-block;
+        }
+
+        .ouvert {
+            background: #dc3545;
+        }
+
+        .cloture {
+            background: #28a745;
+        }
+
+        textarea {
+            padding: 8px;
+            width: 90%;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: #4da3ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .acquitte {
+            color: green;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Incidents Cold Chain</h1>
+
+    <p>
+        Bonjour {{ request.user.first_name }}
+        {{ request.user.last_name }}
+    </p>
+
+    <p>Rôle : {{ profil.get_role_display }}</p>
+
+    <a href="{% url 'dashboard' %}">
+        Retour au dashboard
+    </a>
+
+    <div class="compteurs">
+
+        <div class="carte">
+            <h3>Incidents ouverts</h3>
+            <h2>{{ nombre_ouverts }}</h2>
+        </div>
+
+        <div class="carte">
+            <h3>Incidents clôturés</h3>
+            <h2>{{ nombre_clotures }}</h2>
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Début</th>
+                <th>Fin</th>
+                <th>État</th>
+                <th>Min °C</th>
+                <th>Max °C</th>
+                <th>Durée</th>
+                <th>ACK TECH</th>
+                <th>ACK MANAGER</th>
+                <th>ACK CEO</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for i in incidents %}
+
+                <tr>
+                    <td>{{ i.id }}</td>
+
+                    <td>{{ i.debut }}</td>
+
+                    <td>{{ i.fin|default:"—" }}</td>
+
+                    <td>
+                        {% if i.en_cours %}
+                            <span class="badge ouvert">
+                                En cours
+                            </span>
+                        {% else %}
+                            <span class="badge cloture">
+                                Clôturé
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ i.temperature_min }}</td>
+
+                    <td>{{ i.temperature_max }}</td>
+
+                    <td>
+                        {{ i.duree|default_if_none:"—" }}
+                    </td>
+
+                    <td>
+                        {{ i.ack1|yesno:"Oui,Non" }}
+                        <p>{{ i.message1 }}</p>
+                    </td>
+
+                    <td>
+                        {{ i.ack2|yesno:"Oui,Non" }}
+                        <p>{{ i.message2 }}</p>
+                    </td>
+
+                    <td>
+                        {{ i.ack3|yesno:"Oui,Non" }}
+                        <p>{{ i.message3 }}</p>
+                    </td>
+
+                    <td>
+
+                        {% if i.peut_acquitter %}
+
+                            <form method="post"
+                                  action="{% url 'ack' i.pk %}">
+
+                                {% csrf_token %}
+
+                                <textarea
+                                    name="message"
+                                    placeholder="Votre message"></textarea>
+
+                                <button type="submit">
+                                    Acquitter
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <span class="acquitte">
+                                Déjà acquitté
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="11">
+                        Aucun incident.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>

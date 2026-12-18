@@ -7,3 +7,7 @@ class DHT11serialize(serializers.ModelSerializer):
         model = Dht11
         fields = ["id", "temperature", "humidity", "date"]
         read_only_fields = ["id", "date"]
+        extra_kwargs = {
+            "temperature": {"required": True},
+            "humidity": {"required": True}
+        }

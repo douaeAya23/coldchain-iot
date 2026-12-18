@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Cold Chain</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/coldchain.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="{% url 'dashboard' %}" class="brand">
+            <span class="brand-symbol">❄</span>
+            Cold Chain
+        </a>
+
+        <nav class="nav-actions">
+
+            <a href="{% url 'dashboard' %}" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="{% url 'incidents' %}" class="nav-link">
+                Incidents
+            </a>
+
+            <form method="post" action="{% url 'logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-logout">
+                    Déconnexion
+                </button>
+
+            </form>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="page-header">
+
+            <h1>Tableau de bord</h1>
+
+            <p>
+                Bonjour,
+                {{ request.user.first_name }}
+                {{ request.user.last_name }}
+            </p>
+
+            {% if profil %}
+                <span class="role-badge">
+                    {{ profil.get_role_display }}
+                </span>
+            {% endif %}
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <!-- Température -->
+
+            <article class="sensor-card">
+
+                <div class="sensor-header">
+
+                    <div class="sensor-icon temperature-icon">
+                        🌡
+                    </div>
+
+                    <h2>Température</h2>
+
+                </div>
+
+                <div class="sensor-value" id="temp">
+                    -- °C
+                </div>
+
+                <p class="sensor-description">
+                    Plage normale : 2 à 8 °C
+                </p>
+
+                <p class="sensor-time" id="temp-time">
+                    En attente de données...
+                </p>
+
+                <a href="{% url 'graph_temp' %}"
+                   class="graph-link">
+                    Voir le graphique →
+                </a>
+
+            </article>
+
+            <!-- Humidité -->
+
+            <article class="sensor-card">
+
+                <div class="sensor-header">
+
+                    <div class="sensor-icon humidity-icon">
+                        💧
+                    </div>
+
+                    <h2>Humidité</h2>
+
+                </div>
+
+                <div class="sensor-value" id="hum">
+                    -- %
+                </div>
+
+                <p class="sensor-description">
+                    Humidité relative
+                </p>
+
+                <p class="sensor-time" id="hum-time">
+                    En attente de données...
+                </p>
+
+                <a href="{% url 'graph_hum' %}"
+                   class="graph-link humidity-link">
+                    Voir le graphique →
+                </a>
+
+            </article>
+
+        </section>
+
+        <a href="{% url 'incidents' %}" class="incident-banner">
+
+            <div>
+                <h3>Gestion des incidents</h3>
+
+                <p>
+                    Consulter les incidents et les acquittements.
+                </p>
+            </div>
+
+            <span class="banner-arrow">→</span>
+
+        </a>
+
+        <footer class="dashboard-footer">
+            Actualisation automatique toutes les 5 secondes.
+        </footer>
+
+    </main>
+
+    <script src="{% static 'js/dashboard.js' %}?v=3"></script>
+
+</body>
+</html>

@@ -10,9 +10,14 @@ from django.core.mail import send_mail
 from django.conf import settings
 
 import telebot
+from rest_framework.decorators import permission_classes
+from rest_framework.permissions import IsAuthenticated
+from django.db import transaction
+from .services import traiter_mesure
 
 
 @api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def Dlist(request):
     all_data = Dht11.objects.all()
     data = DHT11serialize(all_data, many=True).data
@@ -25,12 +30,14 @@ class Dhtviews(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         # Enregistrer les donnees dans SQLite
-        data = serializer.save()
+        with transaction.atomic():
+            data = serializer.save()
+            traiter_mesure(data)
 
         temperature = data.temperature
 
         # Envoyer les alertes si T > 25 degres
-        if temperature > 25:
+        if temperature is not None and temperature > 25:
             message = (
                 f"Alerte Cold Chain ! "
                 f"Temperature = {temperature} °C"

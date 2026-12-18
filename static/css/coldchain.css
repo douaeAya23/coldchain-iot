@@ -1,0 +1,403 @@
+/* Configuration générale */
+
+:root {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --navy: #0f172a;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+
+/* Page de connexion */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #e0f2fe,
+        #f8fafc,
+        #dbeafe
+    );
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    background: #e0f2fe;
+    color: var(--primary);
+    font-size: 38px;
+    border-radius: 16px;
+}
+
+.login-header h1 {
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-size: 30px;
+}
+
+.login-header p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #e0f2fe;
+}
+
+.error-message {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.login-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+
+/* Barre de navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--navy);
+    padding: 18px 5%;
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.brand-symbol {
+    color: #7dd3fc;
+    font-size: 30px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.btn-logout {
+    background: #334155;
+    color: white;
+    font-size: 14px;
+}
+
+.btn-logout:hover {
+    background: #475569;
+}
+
+
+/* Dashboard */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    margin: 0 0 12px;
+    color: var(--navy);
+}
+
+.page-header p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.sensor-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s;
+}
+
+.sensor-card:hover {
+    transform: translateY(-3px);
+}
+
+.sensor-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sensor-header h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.sensor-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.temperature-icon {
+    background: #e0f2fe;
+}
+
+.humidity-icon {
+    background: #ccfbf1;
+}
+
+.sensor-value {
+    font-size: 46px;
+    font-weight: bold;
+    color: var(--navy);
+    margin: 24px 0 10px;
+}
+
+.sensor-description,
+.sensor-time {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.sensor-time {
+    margin-bottom: 24px;
+}
+
+.graph-link {
+    display: block;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.humidity-link {
+    color: #0d9488;
+}
+
+.graph-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Accès aux incidents */
+
+.incident-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 24px;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    color: #075985;
+    transition: background 0.2s;
+}
+
+.incident-banner:hover {
+    background: #bae6fd;
+}
+
+.incident-banner h3 {
+    margin: 0 0 8px;
+}
+
+.incident-banner p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.banner-arrow {
+    font-size: 26px;
+}
+
+.dashboard-footer {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-actions {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin-top: 25px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .sensor-value {
+        font-size: 36px;
+    }
+
+    .login-card {
+        padding: 26px;
+    }
+
+}

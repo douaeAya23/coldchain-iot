@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    {% load static %}
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion | Cold Chain</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/coldchain.css' %}">
+
+</head>
+
+<body class="login-page">
+
+    <main class="login-card">
+
+        <div class="login-header">
+
+            <div class="brand-icon">❄</div>
+
+            <h1>Cold Chain</h1>
+
+            <p>
+                Connectez-vous à votre espace de surveillance.
+            </p>
+
+        </div>
+
+        <form method="post" class="login-form">
+
+            {% csrf_token %}
+
+            {% if form.errors %}
+
+                <div class="error-message">
+                    Identifiant ou mot de passe incorrect.
+                </div>
+
+            {% endif %}
+
+            <div class="form-group">
+
+                <label for="id_username">
+                    Nom d'utilisateur
+                </label>
+
+                <input type="text"
+                       id="id_username"
+                       name="username"
+                       placeholder="Votre identifiant"
+                       value="{{ form.username.value|default_if_none:'' }}"
+                       autocomplete="username"
+                       maxlength="150"
+                       required
+                       autofocus>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="id_password">
+                    Mot de passe
+                </label>
+
+                <input type="password"
+                       id="id_password"
+                       name="password"
+                       placeholder="Votre mot de passe"
+                       autocomplete="current-password"
+                       required>
+
+            </div>
+
+            {% if next %}
+
+                <input type="hidden"
+                       name="next"
+                       value="{{ next }}">
+
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary">
+                Se connecter
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            Système de surveillance de la chaîne du froid
+        </div>
+
+    </main>
+
+</body>
+
+</html>

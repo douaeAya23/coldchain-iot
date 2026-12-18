@@ -5,6 +5,8 @@ import paho.mqtt.client as mqtt
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from DHT.serializers import DHT11serialize
+from django.db import transaction
+from DHT.services import traiter_mesure
 
 
 def on_connect(client, userdata, flags, reason_code, properties):
@@ -37,7 +39,9 @@ def on_message(client, userdata, msg):
         if serializer.is_valid():
 
             # Enregistrement dans SQLite
-            mesure = serializer.save()
+            with transaction.atomic():
+                mesure = serializer.save()
+                traiter_mesure(mesure)
 
             print("Donnée enregistrée")
             print(f"Temperature : {mesure.temperature} °C")
