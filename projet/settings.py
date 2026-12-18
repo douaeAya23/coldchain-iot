@@ -155,3 +155,7 @@ MQTT_TOPIC_LED = "devices/esp8266-001/cmd/led"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
+
+COLDCHAIN_NOTIFICATIONS_ENABLED = os.environ.get(
+    "COLDCHAIN_NOTIFICATIONS_ENABLED", "0"
+) == "1"

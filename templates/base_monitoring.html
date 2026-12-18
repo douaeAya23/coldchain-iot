@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cold Chain{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/coldchain.css' %}?v=4">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="brand"><span class="brand-symbol">❄</span> Cold Chain</a>
+        <nav class="nav-actions">
+            <a href="{% url 'dashboard' %}" class="nav-link">Surveillance</a>
+            <a href="{% url 'incidents' %}" class="nav-link">Incidents</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="btn btn-logout" type="submit">Déconnexion</button>
+            </form>
+        </nav>
+    </header>
+    <main class="container">
+        {% for message in messages %}
+            <div class="notice" role="status">{{ message }}</div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+   <script src="{% static 'js/timeutils.js' %}?v=2"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -16,5 +16,9 @@ urlpatterns = [
     path("login/", auth_views.LoginView.as_view(template_name="login.html" ), name="login"),
     path("logout/", auth_views.LogoutView.as_view(),name="logout"),
     path("incidents/", views.incidents, name="incidents"),
+    path("incidents/action/", views.incident_action, name="incident_action"),
+    path("incidents/<int:pk>/", views.incident_detail, name="incident_detail"),
+    path("historique/json/", views.historique_json, name="historique_json"),
+    path("historique/csv/", views.historique_csv, name="historique_csv"),
     path("incidents/<int:pk>/ack/",views.acquitter, name="ack"),
 ]

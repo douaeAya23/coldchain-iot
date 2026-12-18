@@ -1,163 +1,95 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    {% load static %}
+{% extends "base_monitoring.html" %}
+{% load static %}
+{% block title %}Surveillance | Cold Chain{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h1>Tableau de bord</h1>
+    <p>Bonjour, {{ request.user.get_full_name|default:request.user.username }}</p>
+    {% if profil %}<span class="role-badge">{{ profil.get_role_display }}</span>{% endif %}
+</section>
 
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Dashboard | Cold Chain</title>
-
-    <link rel="stylesheet"
-          href="{% static 'css/coldchain.css' %}">
-</head>
-
-<body>
-
-    <header class="navbar">
-
-        <a href="{% url 'dashboard' %}" class="brand">
-            <span class="brand-symbol">❄</span>
-            Cold Chain
-        </a>
-
-        <nav class="nav-actions">
-
-            <a href="{% url 'dashboard' %}" class="nav-link">
-                Dashboard
-            </a>
-
-            <a href="{% url 'incidents' %}" class="nav-link">
-                Incidents
-            </a>
-
-            <form method="post" action="{% url 'logout' %}">
-
-                {% csrf_token %}
-
-                <button type="submit" class="btn btn-logout">
-                    Déconnexion
-                </button>
-
-            </form>
-
-        </nav>
-
-    </header>
-
-    <main class="container">
-
-        <section class="page-header">
-
-            <h1>Tableau de bord</h1>
-
-            <p>
-                Bonjour,
-                {{ request.user.first_name }}
-                {{ request.user.last_name }}
-            </p>
-
-            {% if profil %}
-                <span class="role-badge">
-                    {{ profil.get_role_display }}
-                </span>
-            {% endif %}
-
-        </section>
-
-        <section class="dashboard-grid">
-
-            <!-- Température -->
-
+<div class="monitor-grid" id="monitor"
+     data-latest-url="{% url 'latest_json' %}"
+     data-detail-url="{% url 'incident_detail' 0 %}"
+     data-history-url="{% url 'incidents' %}">
+    <div class="monitor-main">
+        <section class="dashboard-grid" aria-label="Dernières mesures">
             <article class="sensor-card">
-
                 <div class="sensor-header">
-
-                    <div class="sensor-icon temperature-icon">
-                        🌡
-                    </div>
-
+                    <div class="sensor-icon temperature-icon">🌡</div>
                     <h2>Température</h2>
-
                 </div>
-
-                <div class="sensor-value" id="temp">
-                    -- °C
-                </div>
-
-                <p class="sensor-description">
-                    Plage normale : 2 à 8 °C
-                </p>
-
-                <p class="sensor-time" id="temp-time">
-                    En attente de données...
-                </p>
-
-                <a href="{% url 'graph_temp' %}"
-                   class="graph-link">
-                    Voir le graphique →
-                </a>
-
+                <div class="sensor-value" id="temp">-- °C</div>
+                <p class="sensor-description" id="temp-range">Plage normale : —</p>
+                <p class="sensor-time" id="temp-time">En attente de données…</p>
+                <a href="{% url 'graph_temp' %}" class="graph-link">Historique température ↗</a>
             </article>
-
-            <!-- Humidité -->
-
             <article class="sensor-card">
-
                 <div class="sensor-header">
-
-                    <div class="sensor-icon humidity-icon">
-                        💧
-                    </div>
-
+                    <div class="sensor-icon humidity-icon">💧</div>
                     <h2>Humidité</h2>
-
                 </div>
-
-                <div class="sensor-value" id="hum">
-                    -- %
-                </div>
-
-                <p class="sensor-description">
-                    Humidité relative
-                </p>
-
-                <p class="sensor-time" id="hum-time">
-                    En attente de données...
-                </p>
-
-                <a href="{% url 'graph_hum' %}"
-                   class="graph-link humidity-link">
-                    Voir le graphique →
-                </a>
-
+                <div class="sensor-value" id="hum">-- %</div>
+                <p class="sensor-description">Humidité relative</p>
+                <p class="sensor-time" id="hum-time">En attente de données…</p>
+                <a href="{% url 'graph_hum' %}" class="graph-link humidity-link">Historique humidité ↗</a>
             </article>
-
         </section>
 
-        <a href="{% url 'incidents' %}" class="incident-banner">
-
-            <div>
-                <h3>Gestion des incidents</h3>
-
-                <p>
-                    Consulter les incidents et les acquittements.
-                </p>
+        {% if profil %}
+        <section class="panel action-panel">
+            <div class="section-heading">
+                <h2>Journal de l'incident actif</h2>
+                <span id="action-context" class="muted">Aucun incident sélectionné</span>
             </div>
+            <p id="action-empty" class="muted">Le formulaire apparaîtra lorsqu'un incident sera ouvert.</p>
+            <form method="post" action="{% url 'incident_action' %}" id="incident-form" hidden>
+                {% csrf_token %}
+                <input type="hidden" name="incident_id" id="incident-id">
+                <label class="ack-choice">
+                    <input type="checkbox" name="ack" id="ack-checkbox">
+                    J'ai pris connaissance de cet incident (ACK)
+                </label>
+                <p class="muted" id="ack-feedback" hidden>Votre ACK est déjà enregistré. Vous pouvez ajouter un nouveau commentaire.</p>
+                <label class="field-label" for="journal-message">Commentaire</label>
+                <textarea id="journal-message" name="message" maxlength="4000" rows="4"
+                          placeholder="Décrivez votre intervention ou votre observation…"></textarea>
+                <button class="btn btn-primary action-submit" type="submit">Valider</button>
+            </form>
+        </section>
+        {% endif %}
+    </div>
 
-            <span class="banner-arrow">→</span>
-
+    <aside class="monitor-aside">
+        <a class="panel status-panel status-neutral" id="active-card" href="{% url 'incidents' %}">
+            <div class="section-heading">
+                <h2>État du réfrigérateur</h2>
+                <span class="status-dot"></span>
+            </div>
+            <strong class="incident-status" id="incident-status">Chargement…</strong>
+            <p id="incident-age" class="muted">—</p>
+            <div id="active-summary" hidden>
+                <div class="summary-line"><span>Mesures anormales</span><strong id="incident-count">—</strong></div>
+                <div class="ack-summary">
+                    <span>TECH <b id="active-ack1">—</b></span>
+                    <span>MANAGER <b id="active-ack2">—</b></span>
+                    <span>CEO <b id="active-ack3">—</b></span>
+                </div>
+            </div>
+            <span class="status-link">Consulter l'incident ↗</span>
         </a>
-
-        <footer class="dashboard-footer">
-            Actualisation automatique toutes les 5 secondes.
-        </footer>
-
-    </main>
-
-    <script src="{% static 'js/dashboard.js' %}?v=3"></script>
-
-</body>
-</html>
+        <a class="panel history-card" href="{% url 'incidents' %}">
+            <div class="section-heading">
+    <h2>Historique des incidents</h2>
+    <span class="history-action">Voir tout ↗</span>
+</div>
+            <div class="history-count" id="closed-count">—</div>
+            <p class="muted">Incidents clôturés · Consulter le journal</p>
+        </a>
+        <p id="monitor-feedback" class="muted" role="status">Actualisation des informations…</p>
+    </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/dashboard.js' %}?v=4"></script>
+{% endblock %}

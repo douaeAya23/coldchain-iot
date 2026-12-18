@@ -1,0 +1,53 @@
+{% extends "base_monitoring.html" %}
+{% block title %}Incident #{{ incident.id }} | Cold Chain{% endblock %}
+{% block content %}
+<a href="{% url 'incidents' %}" class="text-link">← Retour aux incidents</a>
+<section class="page-header detail-heading">
+    <h1>Incident #{{ incident.id }}</h1>
+    {% if incident.en_cours %}
+        <span class="state-pill state-bad">En cours</span>
+        <p>Ouvert depuis <strong data-age="{{ incident.debut|date:'c' }}">—</strong></p>
+    {% else %}
+        <span class="state-pill state-good">Clôturé</span>
+    {% endif %}
+</section>
+<div class="detail-grid">
+    <section class="panel">
+        <h2>Informations</h2>
+        <dl class="detail-list">
+            <dt>Début</dt><dd data-local-date="{{ incident.debut|date:'c' }}">{{ incident.debut }}</dd>
+            <dt>Fin</dt><dd {% if incident.fin %}data-local-date="{{ incident.fin|date:'c' }}"{% endif %}>{{ incident.fin|default:"—" }}</dd>
+            <dt>Durée enregistrée</dt><dd>{{ incident.duree|default_if_none:"En cours" }}</dd>
+            <dt>Mesures anormales</dt><dd>{{ incident.compteur_mesures }}</dd>
+            <dt>Minimum / maximum</dt><dd>{{ incident.temperature_min }} / {{ incident.temperature_max }} °C</dd>
+            <dt>Seuils à l'ouverture</dt><dd>{{ incident.seuil_min }} à {{ incident.seuil_max }} °C</dd>
+        </dl>
+        <h2>Acquittements</h2>
+        <div class="ack-list">
+            <div><span>TECH</span><span class="{% if incident.ack1 %}ack-yes{% else %}ack-no{% endif %}">{{ incident.ack1|yesno:"✓ Reçu,Non reçu" }}</span></div>
+            <div><span>MANAGER</span><span class="{% if incident.ack2 %}ack-yes{% else %}ack-no{% endif %}">{{ incident.ack2|yesno:"✓ Reçu,Non reçu" }}</span></div>
+            <div><span>CEO</span><span class="{% if incident.ack3 %}ack-yes{% else %}ack-no{% endif %}">{{ incident.ack3|yesno:"✓ Reçu,Non reçu" }}</span></div>
+        </div>
+    </section>
+    <section class="panel">
+        <h2>Historique des actions</h2>
+        <ol class="timeline">
+            {% for e in journal %}
+                <li>
+                    <div class="timeline-title"><strong>{{ e.get_type_display }}</strong><time data-local-date="{{ e.date|date:'c' }}">{{ e.date }}</time></div>
+                    <p class="muted">{{ e.auteur }}{% if e.role %} · {{ e.role }}{% endif %}</p>
+                    {% if e.message %}<p class="journal-text">{{ e.message }}</p>{% endif %}
+                </li>
+            {% empty %}
+                <li>Aucune action horodatée enregistrée.</li>
+            {% endfor %}
+            {% for ack in anciens_ack %}
+                <li><strong>Ancien ACK — {{ ack.role }}</strong><p class="muted">Date non enregistrée (version précédente)</p><p class="journal-text">{{ ack.message }}</p></li>
+            {% endfor %}
+        </ol>
+        {% if incident.en_cours %}
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Ajouter une action depuis le dashboard</a>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

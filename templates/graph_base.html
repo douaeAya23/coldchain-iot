@@ -1,0 +1,106 @@
+{% extends "base_monitoring.html" %}
+{% load static %}
+{% block title %}Historique {% block metric_title %}{% endblock %} | Cold Chain{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/history.css' %}?v=1">
+{% endblock %}
+{% block content %}
+<div class="history-page" id="history"
+     data-metric="{% block metric %}temperature{% endblock %}"
+     data-history-url="{% url 'historique_json' %}"
+     data-export-url="{% url 'historique_csv' %}">
+    <a class="text-link" href="{% url 'dashboard' %}">← Retour au tableau de bord</a>
+    <header class="history-heading">
+        <div>
+            <h1>Historique {% block graph_title %}{% endblock %}</h1>
+            <p>Explorez les mesures enregistrées par le capteur DHT11.</p>
+        </div>
+        <button class="history-button" type="button" id="export-csv" disabled>
+            ↓ Exporter CSV (Excel)
+        </button>
+    </header>
+
+    <section class="panel history-filters" aria-label="Filtres de l'historique">
+        <div class="filter-presets" aria-label="Période">
+            <button type="button" class="filter-btn active" data-period="24h" aria-pressed="true">24 h</button>
+            <button type="button" class="filter-btn" data-period="7d" aria-pressed="false">7 jours</button>
+            <button type="button" class="filter-btn" data-period="1m" aria-pressed="false">1 mois</button>
+            <button type="button" class="filter-btn" data-period="3m" aria-pressed="false">3 mois</button>
+            <button type="button" class="filter-btn" data-period="1y" aria-pressed="false">1 an</button>
+        </div>
+        <form class="filter-form" id="filter-form">
+            <label>Du <input type="datetime-local" id="start-date" required></label>
+            <label>Au <input type="datetime-local" id="end-date" required></label>
+            <button class="history-button history-primary" type="submit">Appliquer</button>
+        </form>
+    </section>
+
+    <section class="history-stats" aria-label="Statistiques de la période">
+        <div class="history-stat">
+            <span>Dernière mesure</span>
+            <strong id="stat-last">—</strong>
+            <small id="stat-last-time">Sur la période</small>
+        </div>
+        <div class="history-stat">
+            <span>Minimum</span>
+            <strong id="stat-min">—</strong>
+            <small>Valeur enregistrée</small>
+        </div>
+        <div class="history-stat history-stat-average">
+            <span>Moyenne</span>
+            <strong id="stat-avg">—</strong>
+            <small>Mesures valides</small>
+        </div>
+        <div class="history-stat">
+            <span>Maximum</span>
+            <strong id="stat-max">—</strong>
+            <small>Valeur enregistrée</small>
+        </div>
+    </section>
+
+    <section class="panel history-plot">
+        <div class="history-plot-header">
+            <div>
+                <h2><span class="history-dot"></span> <span id="chart-title">Évolution des mesures</span></h2>
+                <p id="chart-status" class="muted" role="status" aria-live="polite">Chargement…</p>
+            </div>
+            <label class="history-resolution">Affichage
+                <select id="resolution" disabled>
+                    <option value="raw">Mesures brutes</option>
+                    <option value="hour">Moyenne horaire</option>
+                    <option value="day">Moyenne journalière</option>
+                </select>
+            </label>
+        </div>
+        <div class="history-toolbar">
+            <div class="history-window-controls">
+                <button type="button" class="history-button" id="fit-data" disabled>Ajuster aux mesures</button>
+                <button type="button" class="history-button" id="full-period" disabled>Période entière</button>
+            </div>
+            <div class="history-zoom-controls">
+                <button type="button" class="history-button history-zoom" id="zoom-in" aria-label="Zoom avant" title="Zoom avant" disabled>+</button>
+                <button type="button" class="history-button history-zoom" id="zoom-out" aria-label="Zoom arrière" title="Zoom arrière" disabled>−</button>
+                <button type="button" class="history-button" id="reset-zoom" disabled>↺ Réinitialiser</button>
+            </div>
+        </div>
+        <p class="history-window muted" id="chart-window"></p>
+        <div class="chart-area history-chart-area" id="chart-area">
+            <canvas id="history-chart" aria-label="Évolution des mesures dans le temps" role="img"></canvas>
+            <div class="history-empty" id="chart-empty" role="status">
+                <span id="chart-empty-text">Chargement des mesures…</span>
+            </div>
+        </div>
+        <div class="history-footer">
+            <p id="gap-note" class="muted">Les interruptions entre les mesures sont conservées.</p>
+            <p class="muted" id="zoom-help">Ctrl + molette pour zoomer · Glisser pour déplacer · Horaires locaux.</p>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
+<script src="{% static 'js/history.js' %}?v=2"></script>
+{% block metric_script %}{% endblock %}
+{% endblock %}
