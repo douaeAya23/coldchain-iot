@@ -1,3 +1,4 @@
+import os
 import json
 from datetime import timedelta
 from types import SimpleNamespace
@@ -12,7 +13,9 @@ from django.utils import timezone
 from .management.commands.mqtt_subscriber import on_message
 from .models import Configuration, Dht11, Incident, JournalIncident, Operateur
 
-
+@patch.dict(os.environ, {
+    "COLDCHAIN_WEBHOOK_KEY": "test-webhook-key"
+})
 class ColdChainTests(TestCase):
     def setUp(self):
         self.client = Client()
@@ -23,7 +26,7 @@ class ColdChainTests(TestCase):
             Operateur.objects.create(user=user, role=role, telephone="000")
 
     def mesure(self, t, h=50):
-        response = self.client.post(reverse("dht-create"), {"temperature": t, "humidity": h}, content_type="application/json")
+        response = self.client.post(reverse("dht-create"), {"temperature": t, "humidity": h}, content_type="application/json", HTTP_X_COLDCHAIN_KEY="test-webhook-key")
         self.assertEqual(response.status_code, 201)
         return response
 
